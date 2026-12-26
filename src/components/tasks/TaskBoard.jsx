@@ -1,30 +1,25 @@
 import {useState} from 'react';
 import {FiSearch,FiCheckSquare,FiInbox,FiPlus,FiSun,FiClock,FiAlertCircle,FiCheckCircle} from 'react-icons/fi';
 import TaskItem from './TaskItem';
+import {taskGroup} from '../../utils/planDates';
+import {useAuthStore} from '../../store/authStore';
 
 const groups=['Today','Upcoming','Overdue','Done'];
 const icons={Today:FiSun,Upcoming:FiClock,Overdue:FiAlertCircle,Done:FiCheckCircle};
-function groupTask(task){
-  if(task.status==='done') return 'Done';
-  if(task.status==='overdue') return 'Overdue';
-  const start=new Date(task.startTime);
-  const today=new Date();
-  if(start.toDateString()===today.toDateString()) return 'Today';
-  return start<today?'Overdue':'Upcoming';
-}
 export default function TaskBoard({events,onSelect,onCreate}){
+  const timezone=useAuthStore(s=>s.user?.timezone)||'Asia/Kolkata';
   const [filter,setFilter]=useState('All tasks');
   const [search,setSearch]=useState('');
-  const grouped=Object.fromEntries(groups.map(g=>[g,events.filter(e=>groupTask(e)===g)]));
+  const grouped=Object.fromEntries(groups.map(g=>[g,events.filter(e=>taskGroup(e,timezone)===g)]));
   const matches=e=>e.title.toLowerCase().includes(search.trim().toLowerCase());
   const visibleGroups=(filter==='All tasks'?groups:[filter]).filter(g=>grouped[g].some(matches));
   return <section className="task-board panel">
     <div className="task-board-heading"><div className="section-icon"><FiCheckSquare/></div>
-      <div><h2>Task list</h2><p>Review and manage your work</p></div></div>
+      <div><h2>Task list</h2><p>Counts include tasks only. Meetings appear separately below.</p></div></div>
     <div className="task-tools">
       <div className="task-filters" role="group" aria-label="Filter tasks">
         {['All tasks',...groups].map(g=><button type="button" key={g} className={filter===g?'active':''} aria-pressed={filter===g} onClick={()=>setFilter(g)}>
-          {g}<span>{g==='All tasks'?events.length:grouped[g].length}</span></button>)}
+          {g==='Upcoming'?'Upcoming tasks':g}<span>{g==='All tasks'?events.length:grouped[g].length}</span></button>)}
       </div>
       <label className="task-search"><FiSearch aria-hidden="true"/><input placeholder="Search tasks" aria-label="Search tasks" value={search} onChange={e=>setSearch(e.target.value)}/></label>
     </div>

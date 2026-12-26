@@ -3,6 +3,7 @@ import {useState} from 'react';
 import {FiCheckSquare,FiPlus,FiTarget} from 'react-icons/fi';
 import {listEvents} from '../api/events.api';
 import TaskBoard from '../components/tasks/TaskBoard';
+import UpcomingMeetings from '../components/tasks/UpcomingMeetings';
 import EventEditor from '../components/calendar/EventEditor';
 import CaptureBar from '../components/assistant/CaptureBar';
 import Spinner from '../components/common/Spinner';
@@ -24,7 +25,8 @@ export default function TasksPage(){
     </section>
     <CaptureBar compact/>
     {query.isLoading?<Spinner/>:query.isError?<p className="text-danger" role="alert">Could not load tasks.</p>:
-      <TaskBoard events={tasks} onSelect={setSelected} onCreate={()=>setSelected({new:true})}/>}
+      <><TaskBoard events={tasks} onSelect={setSelected} onCreate={()=>setSelected({new:true})}/>
+        <UpcomingMeetings events={query.data||[]} onSelect={setSelected}/></>}
     {selected && <EventEditor kind="task" event={selected.new?null:selected} onClose={()=>setSelected(null)}/>}
   </div>;
 }

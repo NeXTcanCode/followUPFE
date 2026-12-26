@@ -1,0 +1,48 @@
+.dt-picker {min-width:0;width:100%}
+.dt-trigger {width:100%;min-height:46px;display:flex;align-items:center;gap:.65rem;padding:.5rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);text-align:left;font-size:.9rem;font-weight:550;transition:border-color .15s,box-shadow .15s}
+.dt-trigger:hover,.dt-trigger.is-open {border-color:var(--accent);box-shadow:0 0 0 3px #6954d51a}
+.dt-trigger-icon {display:grid;place-items:center;width:29px;height:29px;border-radius:9px;background:var(--soft);color:var(--accent);flex-shrink:0}
+.dt-placeholder,.dt-chevron {color:var(--muted)}
+.dt-chevron {margin-left:auto;flex-shrink:0}
+.dt-popover {position:fixed;z-index:1200;width:min(326px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 55px #241a5238,0 3px 10px #241a5215;outline:0;font-size:.9rem}
+.dt-popover button {border:0;background:transparent;color:inherit;display:inline-flex;align-items:center;justify-content:center;border-radius:9px}
+.dt-popover button:hover {background:var(--soft)}
+.dt-popover button:focus-visible,.dt-trigger:focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.dt-top {display:flex;align-items:center;gap:.65rem;padding:.8rem 1rem;background:linear-gradient(120deg,var(--soft),var(--surface));border-bottom:1px solid var(--line)}
+.dt-top-icon {display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--accent);color:white}
+.dt-close {margin-left:auto;width:30px;height:30px;color:var(--muted)!important}
+.dt-calendar {padding:.8rem 1rem .55rem}
+.dt-monthbar,.dt-year {display:flex;align-items:center;justify-content:space-between;gap:.25rem}
+.dt-monthbar button,.dt-year button {width:30px;height:30px}
+.dt-monthbar .dt-month-title {width:auto;padding:0 .4rem;gap:.25rem;font-weight:700}
+.dt-week,.dt-days {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.dt-week {margin:.6rem 0 .2rem;color:var(--muted);font-size:.7rem;font-weight:700}
+.dt-days button {height:32px;font-size:.82rem;font-weight:600;position:relative}
+.dt-days .outside {color:var(--muted);opacity:.5}
+.dt-days .today:after {content:'';position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:var(--accent)}
+.dt-popover .selected {background:var(--accent);color:white}
+.dt-popover .selected:hover {background:var(--accent)}
+.dt-days .selected.today:after {background:white}
+.dt-today {margin-top:.4rem;padding:.25rem .5rem;color:var(--accent)!important;font-size:.78rem;font-weight:700}
+.dt-months {display:grid;grid-template-columns:repeat(3,1fr);gap:.35rem;margin:.5rem 0}
+.dt-year {grid-column:1/-1;font-weight:700}
+.dt-months>button {height:32px}
+.dt-time {padding:.7rem 1rem;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.dt-time-label {display:flex;align-items:center;gap:.4rem;color:var(--muted);font-weight:650}
+.dt-time-controls,.dt-period {display:flex;align-items:center;gap:.3rem}
+.dt-stepper,.dt-period {background:var(--soft);border-radius:10px;padding:.15rem}
+.dt-stepper {display:grid;justify-items:center;min-width:35px}
+.dt-stepper button {width:28px;height:19px;color:var(--accent)}
+.dt-stepper strong {font-variant-numeric:tabular-nums}
+.dt-period {flex-direction:column;gap:1px}
+.dt-period button {font-size:.68rem;font-weight:700;padding:.22rem .4rem}
+.dt-footer {padding:.7rem 1rem;display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line)}
+.dt-clear {padding:.4rem .6rem;color:var(--muted)!important;font-weight:600}
+.dt-popover .dt-apply {margin-left:auto;gap:.4rem;background:var(--accent);color:white;padding:.5rem .9rem;font-weight:700}
+.dt-stepper .dt-number {width:32px;height:23px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--ink)}
+.dt-time-grid {display:grid;grid-template-columns:repeat(6,1fr);gap:3px;padding:.4rem 1rem .8rem;max-height:160px;overflow:auto}
+.dt-time-grid button {height:29px;font-size:.78rem;font-weight:650}
+.settings-picker-field {display:grid;gap:.4rem;color:var(--ink);font-size:.85rem;font-weight:600}
+.settings-picker-field>span {display:flex;align-items:center;gap:.4rem}
+.settings-picker-field>span svg {color:var(--accent)}
+.settings-picker-field>small {font-size:.72rem;font-weight:400;color:var(--muted)}
